@@ -4,9 +4,18 @@ import '../styles/global.css';
 interface Props {
 	title: string;
 	description?: string;
+	image?: string;
+	type?: string;
 }
 
-const { title, description = "想知道點樣利用 AI 幫你每日節省幾小時工作時間？？今次我哋AGPS舉辦一個實用的 AI 課程，教你將 AI 真正落地應用喺業務上！" } = Astro.props;
+const { 
+	title, 
+	description = "想知道點樣利用 AI 幫你每日節省幾小時工作時間？？今次我哋AGPS舉辦一個實用的 AI 課程，教你將 AI 真正落地應用喺業務上！",
+	image = "/og-image.png",
+	type = "website"
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url).href;
 ---
 
 <!doctype html>
@@ -16,11 +25,37 @@ const { title, description = "想知道點樣利用 AI 幫你每日節省幾小�
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- Canonical URL -->
+		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content={type} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL(image, Astro.url)} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalURL} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+		<title>{title}</title>
+		
+		<!-- Preconnect to Google Fonts for performance -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;500;700;900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
+		
+		<!-- Asynchronously load fonts to prevent Render Blocking -->
+		<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;500;700;900&family=Space+Grotesk:wght@300..700&display=swap">
+		<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;500;700;900&family=Space+Grotesk:wght@300..700&display=swap">
+		<noscript>
+			<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;500;700;900&family=Space+Grotesk:wght@300..700&display=swap">
+		</noscript>
 	</head>
 	<body class="antialiased min-h-screen">
 		<!-- Global Background Effects -->
