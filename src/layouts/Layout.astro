@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "想知道點樣利用 AI 幫你每日節省幾小時工作時間？？今次我哋AGPS舉辦一個實用的 AI 課程，教你將 AI 真正落地應用喺業務上！" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-HK">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;500;700;900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body class="antialiased min-h-screen">
+		<!-- Global Background Effects -->
+		<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+			<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blob blob-purple rounded-full"></div>
+			<div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-blob blob-cyan rounded-full"></div>
+			<div class="absolute top-[40%] left-[60%] w-[30%] h-[30%] bg-blob blob-purple rounded-full opacity-10"></div>
+			
+			<!-- Noise overlay -->
+			<div class="absolute inset-0 opacity-[0.05]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+		</div>
+
+		<main class="relative z-10">
+			<slot />
+		</main>
+	</body>
+</html>
