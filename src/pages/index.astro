@@ -2,9 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 import BentoCard from '../components/BentoCard.astro';
 import LeadForm from '../components/LeadForm.astro';
+import StickyNav from '../components/StickyNav.astro';
+import SocialProof from '../components/SocialProof.astro';
+import Transformation from '../components/Transformation.astro';
+import Instructor from '../components/Instructor.astro';
+import Audience from '../components/Audience.astro';
+import CourseDetails from '../components/CourseDetails.astro';
+import FAQ from '../components/FAQ.astro';
 ---
 
 <Layout title="AI 商業優化課程 | 加速優化，進入實戰時代 - AGPS">
+	<StickyNav />
+
 	<!-- Hero Section -->
 	<section class="relative min-h-[90vh] flex flex-col justify-center items-center text-center px-6 pt-24 pb-16 overflow-hidden">
 		<!-- Dynamic Background SVG Element - Adjusted for Light Theme -->
@@ -78,6 +87,9 @@ import LeadForm from '../components/LeadForm.astro';
 			</a>
 		</div>
 	</section>
+
+	<!-- Social Proof Marquee -->
+	<SocialProof />
 
 	<!-- Bento Grid: 5 Core Skills -->
 	<section id="curriculum" class="py-24 px-6 relative z-10 max-w-7xl mx-auto">
@@ -261,8 +273,11 @@ import LeadForm from '../components/LeadForm.astro';
 		</div>
 	</section>
 
+	<!-- Transformation: Before/After -->
+	<Transformation />
+
 	<!-- Highlights Section -->
-	<section class="py-24 px-6 relative z-10 bg-slate-50 border-y border-slate-200">
+	<section id="highlights" class="py-24 px-6 relative z-10 bg-slate-50 border-y border-slate-200">
 		<div class="max-w-6xl mx-auto">
 			<div class="flex flex-col lg:flex-row gap-16 items-center">
 				<div class="w-full lg:w-1/2 space-y-8">
@@ -289,7 +304,7 @@ import LeadForm from '../components/LeadForm.astro';
 							<div class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold mt-1 shadow-sm border border-slate-300">✓</div>
 							<div>
 								<h3 class="text-xl font-bold text-slate-900 mb-2">掌握最新 AI Marketing 技巧</h3>
-								<p class="text-slate-500">學習 2024 最新營銷趨勢，用最低成本獲取最高 ROI。</p>
+								<p class="text-slate-500">學習 2026 最新營銷趨勢，用最低成本獲取最高 ROI。</p>
 							</div>
 						</li>
 					</ul>
@@ -351,11 +366,32 @@ import LeadForm from '../components/LeadForm.astro';
 		</div>
 	</section>
 
+	<!-- Instructor -->
+	<Instructor />
+
+	<!-- Target Audience -->
+	<Audience />
+
+	<!-- Course Details & Pricing -->
+	<CourseDetails />
+
+	<!-- FAQ -->
+	<FAQ />
+
 	<!-- Lead Form Section -->
 	<LeadForm />
 
-	<footer class="py-8 bg-white text-center text-slate-500 text-sm border-t border-slate-200 relative z-10">
-		<p>&copy; {new Date().getFullYear()} AGPS. All rights reserved. | Empowering Businesses with AI.</p>
+	<footer class="py-12 bg-white border-t border-slate-200 relative z-10">
+		<div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+			<div class="text-center md:text-left">
+				<p class="font-display font-bold text-slate-900 mb-1">AGPS<span class="text-gradient"> AI</span></p>
+				<p class="text-slate-400 text-sm">&copy; {new Date().getFullYear()} AGPS. All rights reserved.</p>
+			</div>
+			<div class="flex items-center gap-6 text-sm text-slate-400">
+				<a href="mailto:hello@agps.com" class="hover:text-slate-600 transition-colors">hello@agps.com</a>
+				<a href="https://wa.me/85298765432" target="_blank" rel="noopener noreferrer" class="hover:text-green-600 transition-colors">WhatsApp</a>
+			</div>
+		</div>
 	</footer>
 
 	<script type="application/ld+json">

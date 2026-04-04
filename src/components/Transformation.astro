@@ -1,0 +1,102 @@
+---
+const beforeItems = [
+    { text: "人手逐張設計海報", sub: "花幾個鐘頭先出到一張圖" },
+    { text: "寫文案寫到頭痕", sub: "對住個螢幕發呆半日" },
+    { text: "剪片剪成個通宵", sub: "重複又繁瑣嘅剪輯流程" },
+];
+
+const afterItems = [
+    { text: "AI 幾秒出圖，專業級質素", sub: "Prompt 一下就有商業級海報" },
+    { text: "一鍵生成高轉換率文案", sub: "廣告、電郵、社交媒體一手搞掂" },
+    { text: "自動化剪輯，10 分鐘出片", sub: "AI 幫你由腳本到成片" },
+];
+---
+
+<section class="py-28 px-6 relative z-10 overflow-hidden">
+    <!-- Background watermark -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none">
+        <span class="text-[20rem] md:text-[28rem] font-display font-black leading-none text-gradient opacity-[0.03]">10×</span>
+    </div>
+
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-20" data-reveal>
+            <h2 class="text-4xl md:text-5xl font-bold font-display text-slate-900 mb-6">
+                學完之後，你的工作<span class="text-gradient">會變成咁</span>
+            </h2>
+            <p class="text-slate-500 text-lg max-w-2xl mx-auto">唔係講緊理論，係真正改變你每日嘅工作流程。</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[2fr_auto_3fr] gap-8 lg:gap-4 items-center">
+            <!-- Before Column -->
+            <div class="space-y-5" data-reveal data-reveal-delay="100">
+                <div class="text-xs font-bold tracking-widest uppercase text-slate-400 mb-6 font-display">Before — 依家嘅你</div>
+                {beforeItems.map((item, i) => (
+                    <div class="strike-overlay glass-panel rounded-2xl p-6 border border-slate-200/60 opacity-60 -rotate-1 hover:rotate-0 transition-transform duration-300" data-reveal data-reveal-delay={String(150 + i * 100)}>
+                        <h4 class="font-bold text-slate-600 text-lg mb-1">{item.text}</h4>
+                        <p class="text-slate-400 text-sm">{item.sub}</p>
+                    </div>
+                ))}
+            </div>
+
+            <!-- SVG Arrow Connector -->
+            <div class="hidden lg:flex items-center justify-center px-4">
+                <svg viewBox="0 0 80 300" class="w-16 h-64" fill="none">
+                    <defs>
+                        <linearGradient id="arrow-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="var(--color-brand-cyan)"/>
+                            <stop offset="100%" stop-color="var(--color-brand-purple)"/>
+                        </linearGradient>
+                    </defs>
+                    <path
+                        d="M 20 10 C 60 80, 20 150, 55 220 L 45 280"
+                        stroke="url(#arrow-grad)"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-dasharray="600"
+                        stroke-dashoffset="600"
+                        class="arrow-path"
+                    />
+                    <!-- Arrowhead -->
+                    <path d="M 35 270 L 45 285 L 55 270" stroke="url(#arrow-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="arrow-path" stroke-dasharray="100" stroke-dashoffset="100"/>
+                </svg>
+            </div>
+
+            <!-- After Column -->
+            <div class="space-y-5" data-reveal data-reveal-delay="300">
+                <div class="text-xs font-bold tracking-widest uppercase font-display mb-6">
+                    <span class="text-gradient">After — 上完課嘅你</span>
+                </div>
+                {afterItems.map((item, i) => (
+                    <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-transparent bg-gradient-to-r from-white to-white hover:from-sky-50/50 hover:to-violet-50/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-violet-100/40 relative overflow-hidden group" style={`border-image: linear-gradient(to bottom, var(--color-brand-cyan), var(--color-brand-purple)) 1;`} data-reveal data-reveal-delay={String(400 + i * 100)}>
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[var(--color-brand-cyan)]/5 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <h4 class="font-bold text-slate-900 text-lg mb-1 relative z-10">{item.text}</h4>
+                        <p class="text-slate-500 text-sm relative z-10">{item.sub}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const paths = document.querySelectorAll('.arrow-path');
+        if (!paths.length) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    paths.forEach((path) => {
+                        (path as SVGElement).style.transition = 'stroke-dashoffset 1.5s cubic-bezier(0.22, 1, 0.36, 1)';
+                        (path as SVGElement).style.strokeDashoffset = '0';
+                    });
+                    observer.unobserve(entry.target);
+                }
+            },
+            { threshold: 0.3 }
+        );
+
+        const section = paths[0]?.closest('section');
+        if (section) observer.observe(section);
+    });
+</script>

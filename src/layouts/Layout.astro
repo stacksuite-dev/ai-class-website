@@ -71,5 +71,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url).href;
 		<main class="relative z-10">
 			<slot />
 		</main>
+
+		<script>
+			import '../scripts/scroll-reveal.ts';
+		</script>
 	</body>
 </html>

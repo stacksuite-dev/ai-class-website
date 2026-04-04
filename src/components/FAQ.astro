@@ -1,0 +1,101 @@
+---
+const faqs = [
+    {
+        q: "我完全冇 AI 經驗，適合參加嗎？",
+        a: "絕對適合！呢個課程專為 AI 初學者設計，由零開始教你實際操作。只要你識用電腦同上網，就可以跟得上。",
+    },
+    {
+        q: "我需要帶啲咩嚟上堂？",
+        a: "請攜帶你的手提電腦（Windows 或 Mac 都可以）。我哋會喺課前發送準備指南，包括需要預先註冊的免費 AI 工具帳號。",
+    },
+    {
+        q: "課程會唔會有錄影可以重溫？",
+        a: "呢個係實戰 Masterclass，重點在於即場互動同實作。我哋唔會提供錄影，但會派發完整的課後資源包同埋操作指南。",
+    },
+    {
+        q: "上完堂之後有冇後續支援？",
+        a: "有！所有學員都可以加入 AGPS AI 社群，永久免費。你可以喺社群入面問問題、交流心得、獲取最新 AI 工具資訊。",
+    },
+    {
+        q: "如果我報咗名但臨時去唔到，可以退款嗎？",
+        a: "課程開始前 7 日或以上通知，可獲全額退款。7 日內通知可轉讓名額俾其他人。詳情請聯絡我哋嘅課程顧問。",
+    },
+    {
+        q: "團體報名有冇優惠？",
+        a: "有！3 人或以上同行報名可享團體優惠。歡迎聯絡我哋查詢詳細優惠內容。",
+    },
+    {
+        q: "課程以咩語言授課？",
+        a: "主要以廣東話授課，輔以英文 AI 術語。教材同操作介面主要為英文。",
+    },
+];
+---
+
+<section id="faq" class="py-28 px-6 relative z-10">
+    <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-16" data-reveal>
+            <h2 class="text-4xl md:text-5xl font-bold font-display text-slate-900 mb-6">
+                常見<span class="text-gradient">問題</span>
+            </h2>
+            <p class="text-slate-500 text-lg">有其他問題？歡迎隨時 WhatsApp 我哋查詢。</p>
+        </div>
+
+        <div class="space-y-4">
+            {faqs.map((faq, i) => (
+                <div
+                    class="faq-item rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm overflow-hidden transition-all duration-300 hover:border-slate-300"
+                    data-reveal
+                    data-reveal-delay={String(i * 60)}
+                >
+                    <button
+                        class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left cursor-pointer"
+                        aria-expanded="false"
+                    >
+                        <span class="font-bold text-slate-900 text-lg pr-4">{faq.q}</span>
+                        <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <div class="px-6 pb-6 text-slate-500 leading-relaxed border-t border-slate-100 pt-4">
+                            {faq.a}
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .faq-item.active {
+        border-left: 3px solid transparent;
+        border-image: linear-gradient(to bottom, var(--color-brand-cyan), var(--color-brand-purple)) 1;
+        background: rgba(255, 255, 255, 0.9);
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.closest('.faq-item');
+                if (!item) return;
+
+                const isActive = item.classList.contains('active');
+
+                // Close all
+                document.querySelectorAll('.faq-item.active').forEach((active) => {
+                    active.classList.remove('active');
+                    active.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+                });
+
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    });
+</script>

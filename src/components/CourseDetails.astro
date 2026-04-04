@@ -1,0 +1,112 @@
+---
+const logistics = [
+    { icon: "calendar", label: "日期", value: "2026 年 5 月（確實日期即將公佈）" },
+    { icon: "clock", label: "時間", value: "14:00 - 18:00（4 小時）" },
+    { icon: "location", label: "地點", value: "香港（詳細地址將於報名後通知）" },
+    { icon: "laptop", label: "自備工具", value: "請攜帶手提電腦" },
+    { icon: "language", label: "授課語言", value: "廣東話（輔以英文術語）" },
+];
+
+const includes = [
+    "4 小時實戰互動教學",
+    "5 大 AI 核心技能全覆蓋",
+    "即場製作專業頭像 & 海報",
+    "AI 商業 PPT 模板",
+    "課後資源包 & 工具清單",
+    "AGPS AI 社群永久會籍",
+];
+
+const iconPaths: Record<string, string> = {
+    calendar: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z",
+    clock: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+    location: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z",
+    laptop: "M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+    language: "M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129",
+};
+---
+
+<section id="details" class="py-28 px-6 relative z-10 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-reveal>
+            <h2 class="text-4xl md:text-5xl font-bold font-display text-slate-900 mb-6">
+                課程詳情<span class="text-gradient"> & 收費</span>
+            </h2>
+            <p class="text-slate-500 text-lg max-w-2xl mx-auto">所有你需要知道嘅課程資訊，一目了然。</p>
+        </div>
+
+        <div class="bg-white rounded-3xl overflow-hidden shadow-2xl shadow-slate-200/50 border border-slate-100" data-reveal data-reveal-delay="200">
+            <div class="grid lg:grid-cols-2">
+                <!-- Left: Logistics (dark) -->
+                <div class="p-12 md:p-14 bg-[#0F172A] text-white relative overflow-hidden">
+                    <div class="absolute -top-32 -right-32 w-80 h-80 bg-[var(--color-brand-cyan)] rounded-full blur-[120px] opacity-15 pointer-events-none"></div>
+                    <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-[var(--color-brand-purple)] rounded-full blur-[120px] opacity-15 pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <h3 class="font-display text-2xl font-bold mb-10 text-white/90">課程資訊</h3>
+
+                        <div class="space-y-7">
+                            {logistics.map((item) => (
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 shrink-0 mt-0.5">
+                                        <svg class="w-5 h-5 text-[var(--color-brand-cyan)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d={iconPaths[item.icon]} />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold tracking-widest uppercase text-white/40 mb-1">{item.label}</div>
+                                        <div class="text-white/80 font-medium">{item.value}</div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Pricing (light) -->
+                <div class="p-12 md:p-14 bg-white relative flex flex-col justify-center">
+                    <div class="relative z-10">
+                        <!-- Price badge -->
+                        <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full bg-violet-100 text-violet-700 text-xs font-bold tracking-wider uppercase">
+                            Early Bird 優惠
+                        </div>
+
+                        <div class="mb-8">
+                            <div class="text-sm text-slate-400 line-through mb-1">原價 HK$X,XXX</div>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-5xl md:text-6xl font-display font-black text-gradient">HK$X,XXX</span>
+                                <span class="text-slate-400 text-sm">/位</span>
+                            </div>
+                        </div>
+
+                        <!-- Team discount -->
+                        <div class="mb-8 px-4 py-3 rounded-xl bg-sky-50 border border-sky-100">
+                            <p class="text-sm text-sky-700 font-medium">
+                                <span class="font-bold">團體優惠：</span>3 人或以上同行報名，每位再減 HK$XXX
+                            </p>
+                        </div>
+
+                        <!-- Includes -->
+                        <h4 class="font-display font-bold text-slate-900 mb-4">課程包括：</h4>
+                        <ul class="space-y-3 mb-10">
+                            {includes.map((item) => (
+                                <li class="flex items-center gap-3 text-slate-600">
+                                    <div class="w-5 h-5 rounded-full bg-gradient-to-br from-[var(--color-brand-cyan)] to-[var(--color-brand-purple)] flex items-center justify-center shrink-0">
+                                        <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    </div>
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+
+                        <a href="#register" class="block w-full py-4 px-6 text-center rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold transition-all shadow-xl shadow-slate-900/10 text-lg group">
+                            <span class="flex items-center justify-center gap-2">
+                                立即報名留位
+                                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
